@@ -18,10 +18,13 @@ function AdView({ ad }) {
   const [original, setOriginal] = useState(false)
   if (!ad) return <p>That ad isn’t here. <Link to="/">See the ads</Link>.</p>
   return (
-    <article>
+    <article className="ad">
       <h1>{ad.title}</h1>
+      <div className="art">
       <Picture src={original ? ad.scan : ad.art ?? ad.scan} label={original ? `${ad.title}, original scan` : ad.title} />
       {ad.art && <button aria-pressed={original} onClick={() => setOriginal(!original)}>Original scan</button>}
+      </div>
+      <div className="facts">
       <h2>The words in the ad</h2>
       <p className="copy">{ad.text}</p>
       <h2>Details</h2>
@@ -38,6 +41,7 @@ function AdView({ ad }) {
       </ul>
       {ad.whatArrived && (<><h2>What you actually got</h2><p>{ad.whatArrived.text}</p></>)}
       {ad.buyUrl && <p><a href={ad.buyUrl} rel="noreferrer">Still sold today</a></p>}
+      </div>
     </article>
   )
 }

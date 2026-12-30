@@ -11,6 +11,7 @@ function Shell() {
     <>
       <header>
         <Link to="/" className="name">Adstalgia</Link>
+        <span className="tagline">from the back of the comic</span>
         <nav><Link to="/contact">Contact</Link> <Link to="/rights">Rights</Link></nav>
       </header>
       <main><Outlet /></main>

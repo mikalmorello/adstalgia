@@ -1,17 +1,104 @@
-// Deliberately plain: design comes after the basic version.
-body { max-width: 60rem; margin: 0 auto; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.5; }
-header { display: flex; justify-content: space-between; align-items: baseline; .name { font-weight: 700; font-size: 1.25rem; } }
-.notice { border: 1px dashed; padding: 0.5rem 0.75rem; }
-.filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
-.ads { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); a { display: block; } }
-.blank { display: grid; place-items: center; aspect-ratio: 3 / 4; max-width: 24rem; border: 2px solid; margin-bottom: 0.5rem; text-align: center; padding: 0.5rem; }
-img { max-width: 100%; }
-form { display: grid; gap: 0.75rem; max-width: 30rem; label { display: grid; gap: 0.25rem; } .check { display: flex; align-items: baseline; gap: 0.5rem; } }
-input, select, textarea, button { font: inherit; padding: 0.35rem; }
-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; dd { margin: 0; } }
-footer { margin-top: 3rem; border-top: 1px solid; padding-top: 1rem; }
+// First design pass: old newsprint, black ink, comic-cover red and yellow.
+:root {
+  --paper: #f6efdc;
+  --card: #fffaec;
+  --ink: #1c1712;
+  --red: #d93a2b;
+  --yellow: #ffd23f;
+  --display: 'Bangers', Impact, sans-serif;
+  font: 500 16px/1.5 'Familjen Grotesk', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+#root { max-width: 72rem; margin: 0 auto; padding: 0 max(3vw, 16px) 2rem; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1.1; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 1.5rem 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2rem 0 0.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 3px solid var(--ink);
+
+  .name { font: 400 clamp(2.75rem, 10vw, 4.5rem) / 1 var(--display); color: var(--red); text-shadow: 3px 3px 0 var(--ink); text-decoration: none; }
+  .tagline { font-style: italic; margin-right: auto; }
+  nav { display: flex; gap: 1rem; font-weight: 700; }
+}
+
+.notice { border: 2px dashed var(--ink); padding: 0.5rem 0.75rem; }
+
+input, select, textarea, button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+button { cursor: pointer; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
+button:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--ink); }
+button:disabled { opacity: 0.5; cursor: default; }
+button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1.25rem 0;
+  font-weight: 700;
+
+  input, select { margin-left: 0.35rem; font-weight: 500; }
+  .surprise { margin-left: auto; background: var(--yellow); }
+}
+
+// A wall that fits ads of every shape.
+.ads {
+  list-style: none;
+  padding: 0;
+  columns: 16rem;
+  column-gap: 1.25rem;
+
+  li { break-inside: avoid; margin-bottom: 1.25rem; }
+  a {
+    display: block;
+    padding: 0.75rem;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    text-decoration: none;
+    transition: translate 0.15s, box-shadow 0.15s;
+  }
+  a:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--red); }
+  img { width: 100%; }
+  .title { display: block; margin-top: 0.6rem; font: 400 1.25rem / 1.15 var(--display); letter-spacing: 0.02em; }
+  .meta { display: block; font-size: 0.875rem; }
+}
+
+.ad {
+  display: grid;
+  gap: 0 2rem;
+
+  h1 { grid-column: 1 / -1; }
+  .art { align-self: start; justify-self: start; }
+  .art img { max-height: 85vh; padding: 0.75rem; background: var(--card); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1rem; }
+  .facts h2:first-child { margin-top: 0; }
+
+  @media (min-width: 800px) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
 
 // Keeps the line breaks an ad was typed with.
-.copy {
-  white-space: pre-line;
-}
+.copy { white-space: pre-line; }
+
+.blank { display: grid; place-items: center; aspect-ratio: 3 / 4; max-width: 24rem; border: 2px solid; margin-bottom: 0.5rem; text-align: center; padding: 0.5rem; }
+form { display: grid; gap: 0.75rem; max-width: 30rem; label { display: grid; gap: 0.25rem; } .check { display: flex; align-items: baseline; gap: 0.5rem; } }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; dt { font-weight: 700; } dd { margin: 0; } }
+
+footer { margin-top: 3rem; padding: 1rem 1.25rem; background: var(--yellow); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); font-weight: 700; }

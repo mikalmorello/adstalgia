@@ -1,6 +1,6 @@
 // The home page layout is still open. This is a plain list so the rest can be used.
 import { useEffect } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAds, listAds, loadMore, hasMore, isFallback, productTypes, decades } from '../lib/ads.js'
 import { filterAds } from '../lib/filter.js'
 import Picture from '../components/Picture.jsx'
@@ -8,6 +8,7 @@ import Picture from '../components/Picture.jsx'
 export default function Home() {
   const [params, setParams] = useSearchParams()
   useAds()
+  const navigate = useNavigate()
   useEffect(() => {
     if (!listAds().length) loadMore()
   }, [])
@@ -21,7 +22,7 @@ export default function Home() {
   }
   return (
     <>
-      <h1>Comic book ads</h1>
+      <h1 className="sr-only">Comic book ads</h1>
       <div className="filters">
         <label>Search <input type="search" value={query.search} onChange={set('q')} /></label>
         <label>Type
@@ -36,6 +37,7 @@ export default function Home() {
             {decades().map((d) => <option key={d}>{d}</option>)}
           </select>
         </label>
+        <button className="surprise" disabled={!loaded.length} onClick={() => navigate(`/ads/${loaded[Math.floor(Math.random() * loaded.length)].slug}`)}>Surprise me</button>
       </div>
       {isFallback() && <p className="notice">The ad database didn’t answer, so these are sample ads.</p>}
       {!loaded.length ? <p>Loading ads…</p> : ads.length === 0 ? <p>No ads match. Try fewer words or a different filter.</p> : (
@@ -44,7 +46,8 @@ export default function Home() {
             <li key={ad.slug}>
               <Link to={`/ads/${ad.slug}`}>
                 <Picture src={ad.art ?? ad.scan} label={ad.title} />
-                <span>{ad.productType}, {ad.year}</span>
+                <span className="title">{ad.title}</span>
+                <span className="meta">{ad.productType}, {ad.year}</span>
               </Link>
             </li>
           ))}
