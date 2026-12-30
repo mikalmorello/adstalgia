@@ -14,8 +14,9 @@
   in the database (`node scripts/push-ads.js`). Search and filters cover only the ads loaded so far.
 - 2026-12-29: decided not to use CAPTCHA, so no App Check. The rules still block changes and cap each request
   at 24 ads, but a script can read every published ad page by page.
-- 2026-12-29: first 10 ads (one comic page) typed up and in the database, hidden. Still needed: comic name,
-  issue and page, images on Cloudinary, a rights check, and a look at the ad types.
+- 2026-12-29: first 10 ads (one comic page) typed up and in the database, hidden. From Chamber of Chills #9,
+  March 1974. Four picks have images on Cloudinary (folder `adstalgia`). Still needed: page number, a rights
+  check, and a look at the ad types.
 
 ## Open decisions
 - Home page layout.

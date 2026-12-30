@@ -8,7 +8,8 @@ Old comic book ads, searchable. Working name. Early version with placeholder ads
 ## Adding real ads
 
 1. Put them in `private/ads.json`, in the same shape as `src/data/ads.json`. That folder is never committed.
-2. `scan` and `art` take a full `https://` image address.
+2. `scan` and `art` take a full `https://` image address. `node scripts/upload-photos.js <photos>` makes them
+   (settings in `private/cloudinary.json`: `cloudName` and an unsigned `uploadPreset`).
 3. Set `"published": true` on the ones to show.
 4. `node scripts/push-ads.js private/ads.json`
 
