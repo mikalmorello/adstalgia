@@ -12,6 +12,7 @@ Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you ca
 
 ## Differences from the standard
 - Ads are read from Firestore; `src/data/ads.json` is the fallback and holds placeholders only, never real ads.
+- No App Check and no CAPTCHA (owner's decision, 2026-12-29).
 - This repo is public so free GitHub Pages can publish it. Pushing to `main` deploys.
 
 ## Commands

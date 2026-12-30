@@ -12,6 +12,8 @@
   Live with placeholder ads: https://mikalmorello.github.io/adstalgia/
 - 2026-12-29: the site reads ads from Firestore, with the placeholders as fallback. The 6 placeholders are
   in the database (`node scripts/push-ads.js`). Search and filters cover only the ads loaded so far.
+- 2026-12-29: decided not to use CAPTCHA, so no App Check. The rules still block changes and cap each request
+  at 24 ads, but a script can read every published ad page by page.
 
 ## Open decisions
 - Home page layout.
@@ -23,6 +25,5 @@
 ## Next
 - [ ] Look at the basic version and say what to change
 - [ ] Photograph the first 10 ads
-- [ ] App Check, before real ads go in
 - [ ] Analytics, with a consent notice
 - [ ] Check rights for the first ads before showing the site around

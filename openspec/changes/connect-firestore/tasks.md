@@ -1,3 +1,2 @@
 - [x] Read ads from Firestore with a fallback
 - [x] Write the placeholder ads to the database
-- [ ] App Check: turn on, watch, then enforce
