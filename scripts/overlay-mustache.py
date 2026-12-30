@@ -1,8 +1,9 @@
-# Builds the redrawn mustache ad: real type for the words, a vector trace for the face.
-#   python3 scripts/redraw-mustache.py face.svg
-# Positions are measured on the flattened photo at 922 x 1600.
-import base64, re, subprocess, sys
-from urllib.parse import quote
+# Builds the mustache ad as the cleaned-up photo with its own words laid invisibly on top,
+# so they can be selected, copied and searched while the ad looks exactly as printed.
+#   python3 scripts/overlay-mustache.py straight.jpg "a b c d" [--show]
+# a b c d are the numbers scripts/straighten.swift printed; --show paints the words red to check them.
+# Positions are measured on the flattened ad at 922 x 1600. The words are proofread by hand.
+import base64, sys
 from xml.sax.saxutils import escape
 
 H, B = 'ad-head', 'ad-body'  # headline and body type
@@ -44,40 +45,23 @@ LINES = [
     (1482, 36, B, [(64, 862, '160 Amherst, E. Orange, N.J. 07019')]),
     (1524, 36, B, [(101, 826, 'Sold On Money Back Guarantee')]),
 ]
-FONTS = {H: ('Oswald', 700), B: ('Old Standard TT', 700)}
+photo = base64.b64encode(open(sys.argv[1], 'rb').read()).decode()
+a, b, c, d = map(float, sys.argv[2].split())
 
-def curl(url):
-    return subprocess.run(['curl', '-sfL', '-A', 'Mozilla/5.0 (Macintosh) Chrome/120', url], capture_output=True, check=True).stdout
 
-# Only the letters used are embedded, so the drawing looks the same everywhere.
-css = ''
-for key, (family, weight) in FONTS.items():
-    letters = ''.join(sorted({c for _, _, f, parts in LINES if f == key for _, _, t in parts for c in t}))
-    sheet = curl(f'https://fonts.googleapis.com/css2?family={quote(family)}:wght@{weight}&text={quote(letters)}').decode()
-    font = base64.b64encode(curl(re.search(r'url\((https:[^)]+)\)', sheet).group(1))).decode()
-    css += f"@font-face{{font-family:{key};src:url(data:font/woff2;base64,{font})}}.{key}{{font-family:{key}}}"
+def moved(x, y):
+    u, v = x / 922 - 0.5, y / 1600 - 0.5
+    return y + a * u + b * u * v + c * u * u + d * u * u * v
 
-out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 922 1600" width="922" height="1600"><style>{css}</style><rect width="922" height="1600" fill="#fff"/>']
-trace = open(sys.argv[1]).read()
-size = re.search(r'<svg[^>]*?\swidth="([\d.]+)[a-z]*"[^>]*?\sheight="([\d.]+)', trace)
-box = re.search(r'viewBox="([^"]+)"', trace)
-view = box.group(1) if box else f'0 0 {size.group(1)} {size.group(2)}'
-inner = trace[trace.index('>', trace.index('<svg')) + 1:trace.rindex('</svg>')]
-# The trace's light grey is the paper, and its near-black is the ink.
-inner = inner.replace('#d3d3d3', '#fff').replace('#2c2c2c', '#111')
-out.append(f'<svg x="25" y="666" width="352" height="594" viewBox="{view}">{inner}</svg>')
-out.append('<g fill="#111">')
-for y, size, face, parts in LINES:
+
+fill = 'rgba(255,0,0,.55)' if '--show' in sys.argv else 'transparent'
+out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 922 1600" width="922" height="1600">'
+       f'<image width="922" height="1600" preserveAspectRatio="none" href="data:image/jpeg;base64,{photo}"/>'
+       f'<g fill="{fill}" font-family="serif" font-weight="700">']
+for y, size, _, parts in LINES:
     for x1, x2, words in parts:
-        if words == '[]':
-            out.append(f'<rect x="{x1 + 2}" y="{y - 24}" width="23" height="23" fill="none" stroke="#111" stroke-width="4"/>')
-        else:
-            out.append(f'<text class="{face}" x="{x1}" y="{y}" font-size="{size}" textLength="{x2 - x1}" lengthAdjust="spacingAndGlyphs">{escape(words)}</text>')
-# The striped border down both sides.
-for i in range(32):
-    y = 62 + i * 46.5
-    if y < 650 or y > 1300:
-        out.append(f'<path d="M36 {y + 30}l8-30h11l-8 30z"/>')
-    out.append(f'<path d="M879 {y + 30}l8-30h11l-8 30z"/>')
+        if words != '[]':  # tick boxes are part of the picture
+            # The trailing space keeps words apart when copied.
+            out.append(f'<text x="{x1}" y="{moved((x1 + x2) / 2, y):.0f}" font-size="{size}" textLength="{x2 - x1}" lengthAdjust="spacingAndGlyphs">{escape(words)} </text>')
 out.append('</g></svg>')
-open('public/art/mustache-sideburns-van-dyke.svg', 'w').write(''.join(out))
+open('public/art/mustache-sideburns-van-dyke.svg', 'w').write('\n'.join(out))

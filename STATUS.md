@@ -24,6 +24,9 @@
   typographic, black on white. The mustache ad is redrawn in vector (`scripts/redraw-mustache.py`); the other
   three still need redrawing to match.
 
+- 2026-12-29: mustache ad now shows the cleaned, straightened photo from the camera original with its words
+  selectable on top (owner's pick). Originals are in the owner's Photos folder (6000 x 4000).
+
 ## Open decisions
 - Home page layout.
 - Filters: product type and decade are a proposal.

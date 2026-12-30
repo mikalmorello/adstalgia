@@ -81,6 +81,7 @@ button[aria-pressed='true'] { font-weight: 700; border-bottom-width: 3px; }
   margin-bottom: 1rem;
   > svg { display: block; width: 100%; height: auto; }
   text { cursor: text; }
+  text::selection { background: rgb(40 110 255 / 0.35); }
 }
 
 .blank { display: grid; place-items: center; aspect-ratio: 3 / 4; max-width: 24rem; border: 2px solid; margin-bottom: 0.5rem; text-align: center; padding: 0.5rem; }
