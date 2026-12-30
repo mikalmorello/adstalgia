@@ -4,3 +4,12 @@ Old comic book ads, searchable. Working name. Early version with placeholder ads
 
     npm install
     npm run dev
+
+## Adding real ads
+
+1. Put them in `private/ads.json`, in the same shape as `src/data/ads.json`. That folder is never committed.
+2. `scan` and `art` take a full `https://` image address.
+3. Set `"published": true` on the ones to show.
+4. `node scripts/push-ads.js private/ads.json`
+
+The first time, or when Google says the sign-in expired: `gcloud auth application-default login`.

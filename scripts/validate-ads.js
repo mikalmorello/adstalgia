@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 
-const ads = JSON.parse(readFileSync('src/data/ads.json', 'utf8'))
+const ads = JSON.parse(readFileSync(process.argv[2] ?? 'src/data/ads.json', 'utf8'))
 const errors = []
 const seen = new Set()
 for (const ad of ads) {
