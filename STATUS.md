@@ -14,6 +14,8 @@
   in the database (`node scripts/push-ads.js`). Search and filters cover only the ads loaded so far.
 - 2026-12-29: decided not to use CAPTCHA, so no App Check. The rules still block changes and cap each request
   at 24 ads, but a script can read every published ad page by page.
+- 2026-12-29: first 10 ads (one comic page) typed up and in the database, hidden. Still needed: comic name,
+  issue and page, images on Cloudinary, a rights check, and a look at the ad types.
 
 ## Open decisions
 - Home page layout.
@@ -24,7 +26,7 @@
 
 ## Next
 - [ ] Look at the basic version and say what to change
-- [ ] Photograph the first 10 ads
+- [ ] Review the first 10 ads, then show them
 - [ ] Analytics, with a consent notice
 - [ ] Check rights for the first ads before showing the site around
 
