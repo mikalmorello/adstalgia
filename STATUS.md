@@ -27,3 +27,6 @@
 - [ ] Photograph the first 10 ads
 - [ ] Analytics, with a consent notice
 - [ ] Check rights for the first ads before showing the site around
+
+## Phase two
+- [ ] Limit AI and bot collection (no CAPTCHA)
