@@ -15,9 +15,6 @@ function Shell() {
         <nav><Link to="/contact">Contact</Link> <Link to="/rights">Rights</Link></nav>
       </header>
       <main><Outlet /></main>
-      <footer>
-        Have an ad that’s not listed? <Link to="/contact">Send it in</Link>.
-      </footer>
       <ScrollRestoration />
     </>
   )

@@ -54,6 +54,9 @@ export default function Home() {
         </ul>
       )}
       {loaded.length > 0 && hasMore() && <button onClick={loadMore}>Load more</button>}
+      <footer>
+        Have an ad that’s not listed? <Link to="/contact">Send it in</Link>.
+      </footer>
     </>
   )
 }

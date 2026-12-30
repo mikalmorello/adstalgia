@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAds, ensureAd, getAd, isMissing } from '../lib/ads.js'
 import Picture from '../components/Picture.jsx'
+import Drawing, { isDrawing } from '../components/Drawing.jsx'
 
 export default function Ad() {
   const { slug } = useParams()
@@ -21,12 +22,12 @@ function AdView({ ad }) {
     <article className="ad">
       <h1>{ad.title}</h1>
       <div className="art">
-      <Picture src={original ? ad.scan : ad.art ?? ad.scan} label={original ? `${ad.title}, original scan` : ad.title} />
+      {!original && isDrawing(ad.art)
+        ? <Drawing src={ad.art} label={ad.title} />
+        : <Picture src={original ? ad.scan : ad.art ?? ad.scan} label={original ? `${ad.title}, original scan` : ad.title} />}
       {ad.art && <button aria-pressed={original} onClick={() => setOriginal(!original)}>Original scan</button>}
       </div>
       <div className="facts">
-      <h2>The words in the ad</h2>
-      <p className="copy">{ad.text}</p>
       <h2>Details</h2>
       <dl>
         <dt>Type</dt><dd>{ad.productType}</dd>

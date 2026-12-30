@@ -68,15 +68,20 @@ button[aria-pressed='true'] { font-weight: 700; border-bottom-width: 3px; }
   gap: 0 3rem;
 
   h1 { grid-column: 1 / -1; }
-  .art { align-self: start; justify-self: start; }
+  .art { align-self: start; width: 100%; }
   .art img { max-height: 85vh; margin-bottom: 1rem; }
   .facts h2:first-child { margin-top: 0; }
 
   @media (min-width: 800px) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
 
-// Keeps the line breaks an ad was typed with.
-.copy { white-space: pre-line; }
+// A redrawn ad is wide enough to read, and its lettering can be selected.
+.drawing {
+  width: min(40rem, 100%);
+  margin-bottom: 1rem;
+  > svg { display: block; width: 100%; height: auto; }
+  text { cursor: text; }
+}
 
 .blank { display: grid; place-items: center; aspect-ratio: 3 / 4; max-width: 24rem; border: 2px solid; margin-bottom: 0.5rem; text-align: center; padding: 0.5rem; }
 form { display: grid; gap: 0.75rem; max-width: 30rem; label { display: grid; gap: 0.25rem; } .check { display: flex; align-items: baseline; gap: 0.5rem; } }

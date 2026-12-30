@@ -5,7 +5,7 @@ import base64, re, subprocess, sys
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
-H, B = 'H', 'B'  # headline and body type
+H, B = 'ad-head', 'ad-body'  # headline and body type
 # (baseline, size, face, [(left, right, words)]) — "[]" is a tick box
 LINES = [
     (103, 72, H, [(66, 872, 'ENJOY AN EXCITING, ROMANTIC')]),
