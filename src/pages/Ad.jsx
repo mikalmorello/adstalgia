@@ -1,0 +1,37 @@
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { getAd } from '../lib/ads.js'
+import Picture from '../components/Picture.jsx'
+
+export default function Ad() {
+  const { slug } = useParams()
+  return <AdView key={slug} ad={getAd(slug)} />
+}
+
+function AdView({ ad }) {
+  const [original, setOriginal] = useState(false)
+  if (!ad) return <p>That ad isn’t here. <Link to="/">See the ads</Link>.</p>
+  return (
+    <article>
+      <h1>{ad.title}</h1>
+      <Picture src={original ? ad.scan : ad.art ?? ad.scan} label={original ? `${ad.title}, original scan` : ad.title} />
+      <button aria-pressed={original} onClick={() => setOriginal(!original)}>Original scan</button>
+      <h2>The words in the ad</h2>
+      <p className="copy">{ad.text}</p>
+      <h2>Details</h2>
+      <dl>
+        <dt>Type</dt><dd>{ad.productType}</dd>
+        <dt>Advertiser</dt><dd>{ad.advertiser || 'Unknown'}</dd>
+        <dt>Price asked</dt><dd>{ad.price || 'Unknown'}</dd>
+      </dl>
+      <h2>Where it ran</h2>
+      <ul>
+        {ad.appearances.map((a) => (
+          <li key={`${a.comic}-${a.issue}`}>{a.comic} #{a.issue}, {a.date}, page {a.page}</li>
+        ))}
+      </ul>
+      {ad.whatArrived && (<><h2>What you actually got</h2><p>{ad.whatArrived.text}</p></>)}
+      {ad.buyUrl && <p><a href={ad.buyUrl} rel="noreferrer">Still sold today</a></p>}
+    </article>
+  )
+}

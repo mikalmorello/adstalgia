@@ -1,0 +1,19 @@
+# Adstalgia
+
+A searchable catalog of old comic book ads, fun and tongue-in-cheek. Project context: `openspec/config.yaml`.
+Notes and research: https://claude.ai/artifact/AbB7US5MPfP78UWQ9ADPoV
+
+## Standards
+Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you cannot reach it, say so.
+- Anything that could cost money needs explicit approval first.
+- Creative work (design, illustration, writing) is made by people. Ask before assuming.
+- Read `STATUS.md` first and keep it current. No secrets in the repo.
+- End each discussion with the next step and one question.
+
+## Differences from the standard
+- No Firestore yet: the site holds placeholders only. Move to Firestore before loading real ads.
+- No deploy workflow yet: this repo is private, and free GitHub Pages needs a public one. Built files
+  will be published from a separate public repo.
+
+## Commands
+`npm run dev`, `npm test`, `npm run build`, `npm run preview`

@@ -1,0 +1,7 @@
+# Welcome: finding this site, describing it and linking to it.
+# Not allowed: bulk collection of the ads or their details, building datasets, or AI training.
+# Crawlers only read this file at the root of a domain, so it takes effect once the site has its own.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /

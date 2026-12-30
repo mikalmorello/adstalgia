@@ -1,0 +1,11 @@
+schema: spec-driven
+
+context: |
+  Adstalgia (working name): a searchable catalog of comic book ads, starting with
+  the owner's 1960s and 1970s comics. Not a history project: fun, useful details.
+  Goal: a plain working version first; design afterwards, once it shows what needs designing.
+  Later: cohesive vector illustrations of each ad (original scan stays viewable),
+  reader submissions with upload and approval.
+  Phase two: pictures of what people actually received.
+  Stack: React + Vite (JavaScript), React Router, Sass. All ad reads go through src/lib/ads.js.
+  Base path comes from BASE_PATH. Design, illustration and writing are made by people.

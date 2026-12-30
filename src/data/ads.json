@@ -1,0 +1,126 @@
+[
+  {
+    "slug": "placeholder-1",
+    "title": "Placeholder ad 1",
+    "productType": "Muscle courses",
+    "year": 1963,
+    "advertiser": "Placeholder advertiser",
+    "price": "$0.00",
+    "text": "Placeholder ad copy for ad 1. The real words from the scanned ad go here.",
+    "scan": null,
+    "art": null,
+    "appearances": [
+      {
+        "comic": "Placeholder comic",
+        "issue": "1",
+        "date": "1963-01",
+        "page": "0"
+      },
+      {
+        "comic": "Another placeholder comic",
+        "issue": "2",
+        "date": "1964-02",
+        "page": "0"
+      }
+    ],
+    "whatArrived": {
+      "text": "Placeholder description of what arrived.",
+      "source": null
+    }
+  },
+  {
+    "slug": "placeholder-2",
+    "title": "Placeholder ad 2",
+    "productType": "Gadgets",
+    "year": 1966,
+    "advertiser": "Placeholder advertiser",
+    "price": "$0.00",
+    "text": "Placeholder ad copy for ad 2. The real words from the scanned ad go here.",
+    "scan": null,
+    "art": null,
+    "appearances": [
+      {
+        "comic": "Placeholder comic",
+        "issue": "2",
+        "date": "1966-01",
+        "page": "0"
+      }
+    ]
+  },
+  {
+    "slug": "placeholder-3",
+    "title": "Placeholder ad 3",
+    "productType": "Live creatures",
+    "year": 1969,
+    "advertiser": "Placeholder advertiser",
+    "price": "$0.00",
+    "text": "Placeholder ad copy for ad 3. The real words from the scanned ad go here.",
+    "scan": null,
+    "art": null,
+    "appearances": [
+      {
+        "comic": "Placeholder comic",
+        "issue": "3",
+        "date": "1969-01",
+        "page": "0"
+      }
+    ]
+  },
+  {
+    "slug": "placeholder-4",
+    "title": "Placeholder ad 4",
+    "productType": "Muscle courses",
+    "year": 1972,
+    "advertiser": "Placeholder advertiser",
+    "price": "$0.00",
+    "text": "Placeholder ad copy for ad 4. The real words from the scanned ad go here.",
+    "scan": null,
+    "art": null,
+    "appearances": [
+      {
+        "comic": "Placeholder comic",
+        "issue": "4",
+        "date": "1972-01",
+        "page": "0"
+      }
+    ]
+  },
+  {
+    "slug": "placeholder-5",
+    "title": "Placeholder ad 5",
+    "productType": "Gadgets",
+    "year": 1975,
+    "advertiser": "Placeholder advertiser",
+    "price": "$0.00",
+    "text": "Placeholder ad copy for ad 5. The real words from the scanned ad go here.",
+    "scan": null,
+    "art": null,
+    "appearances": [
+      {
+        "comic": "Placeholder comic",
+        "issue": "5",
+        "date": "1975-01",
+        "page": "0"
+      }
+    ]
+  },
+  {
+    "slug": "placeholder-6",
+    "title": "Placeholder ad 6",
+    "productType": "Live creatures",
+    "year": 1978,
+    "advertiser": "Placeholder advertiser",
+    "price": "$0.00",
+    "text": "Placeholder ad copy for ad 6. The real words from the scanned ad go here.",
+    "scan": null,
+    "art": null,
+    "appearances": [
+      {
+        "comic": "Placeholder comic",
+        "issue": "6",
+        "date": "1978-01",
+        "page": "0"
+      }
+    ]
+  }
+]
