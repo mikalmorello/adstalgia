@@ -77,7 +77,7 @@ button[aria-pressed='true'] { font-weight: 700; border-bottom-width: 3px; }
 
 // A redrawn ad is wide enough to read, and its lettering can be selected.
 .drawing {
-  width: min(40rem, 100%);
+  width: min(40rem, 100%, 85vh * var(--ratio));
   margin-bottom: 1rem;
   > svg { display: block; width: 100%; height: auto; }
   text { cursor: text; }
