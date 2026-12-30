@@ -52,6 +52,47 @@ for i in 0..<(w * h) {
     light[i] = 0.3 * pixels[i * 3] + 0.59 * pixels[i * 3 + 1] + 0.11 * pixels[i * 3 + 2]
 }
 
+// Faint print is darkened area by area. Each tile is judged by its own darkest ink, so black headlines and
+// photos are left alone, and coloured ink keeps its colour.
+let tile = max(24, w / 90)
+let across = w / tile + 1, down = h / tile + 1
+var ground = [Double](repeating: 255, count: across * down)
+var gain = [Double](repeating: 1, count: across * down)
+for ty in 0..<down {
+    for tx in 0..<across {
+        var values: [Double] = []
+        for y in stride(from: max(0, ty * tile - tile / 2), to: min(h, ty * tile + tile * 3 / 2), by: 2) {
+            for x in stride(from: max(0, tx * tile - tile / 2), to: min(w, tx * tile + tile * 3 / 2), by: 2) { values.append(light[y * w + x]) }
+        }
+        if values.isEmpty { continue }
+        values.sort()
+        let ink = values[values.count * 6 / 100], back = values[values.count * 85 / 100]
+        ground[ty * across + tx] = back
+        // Too little contrast means blank paper, whose grain must not be darkened.
+        if back - ink > 45 { gain[ty * across + tx] = min(max((back - 20) / (back - ink), 1), 2.4) }
+    }
+}
+func between(_ grid: [Double], _ x: Int, _ y: Int) -> Double {
+    let fx = min(Double(x) / Double(tile), Double(across - 1)), fy = min(Double(y) / Double(tile), Double(down - 1))
+    let x0 = Int(fx), y0 = Int(fy), x1 = min(x0 + 1, across - 1), y1 = min(y0 + 1, down - 1)
+    let px = fx - Double(x0), py = fy - Double(y0)
+    let top = grid[y0 * across + x0] * (1 - px) + grid[y0 * across + x1] * px
+    let bottom = grid[y1 * across + x0] * (1 - px) + grid[y1 * across + x1] * px
+    return top * (1 - py) + bottom * py
+}
+for y in 0..<h {
+    for x in 0..<w {
+        let i = y * w + x
+        let darkness = between(ground, x, y) - light[i]
+        if darkness <= 18 { continue }
+        let c = (0..<3).map { pixels[i * 3 + $0] }
+        let colour = c.max()! - c.min()!
+        let extra = (between(gain, x, y) - 1) * darkness * min((darkness - 18) / 40, 1) * max(0, 1 - colour / 110)
+        for k in 0..<3 { pixels[i * 3 + k] = max(c[k] - extra, 0) }
+        light[i] = max(light[i] - extra, 0)
+    }
+}
+
 // How far a point moves down: tilt, tilt that changes down the page, bow, and bow that changes.
 func shift(_ x: Int, _ y: Int, _ p: [Double]) -> Double {
     let u = Double(x) / Double(w) - 0.5, v = Double(y) / Double(h) - 0.5

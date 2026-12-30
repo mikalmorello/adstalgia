@@ -7,7 +7,8 @@ selectable and searchable inside the ad, and the same quality across the collect
 ## The method now in use (2026-12-30)
 `node scripts/reprocess.js` rebuilds every ad from the camera originals listed in `sources/ads.json`:
 square up the four corners, measure the paper colour from a blank patch and turn it white while keeping
-the inks, level sloping lines of print, then lay the ad's words invisibly on top.
+the inks, darken faint print area by area (black headlines, photos and coloured ink are left as they are),
+level sloping lines of print, then lay the ad's words invisibly on top.
 
 - The full-size originals (6000 x 4000) made the difference. A copy shrunk for chat was far too soft.
 - AI upscaling redraws small letters wrongly, so it is no longer used.
@@ -24,7 +25,7 @@ the inks, level sloping lines of print, then lay the ad's words invisibly on top
 
 ## Next
 1. Proofread the other seven ads' words.
-2. Faint small print (parts of Grit, Mellinger, karate) could be darkened per area, not for the whole ad.
+2. Some small letters are broken in the print itself (Mellinger, karate); darkening cannot restore them.
 3. Unwarp curved pages if any ad still looks bent.
 4. Back up the camera originals: the record points to them but does not copy them.
 
