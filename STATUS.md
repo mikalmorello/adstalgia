@@ -8,6 +8,9 @@
   a published list of 24 is allowed (empty so far); 25, no limit, unfiltered, writes and other collections are refused.
   Not checked live: reading a single ad (there is no data yet).
 
+- 2026-12-29: repo made public, GitHub Pages on (source: GitHub Actions). Pushing to `main` deploys.
+  The site shows placeholder ads.
+
 ## Open decisions
 - Home page layout.
 - Filters: product type and decade are a proposal.
@@ -19,6 +22,5 @@
 - [ ] Look at the basic version and say what to change
 - [ ] Photograph the first 10 ads
 - [ ] Connect the site to Firestore, then App Check, before real ads go in
-- [ ] Make this repo public and turn on GitHub Pages (source: GitHub Actions)
 - [ ] Analytics, with a consent notice
 - [ ] Check rights for the first ads before showing the site around
