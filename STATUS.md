@@ -9,7 +9,7 @@
   Not checked live: reading a single ad (there is no data yet).
 
 - 2026-12-29: repo made public, GitHub Pages on (source: GitHub Actions). Pushing to `main` deploys.
-  The site shows placeholder ads.
+  Live with placeholder ads: https://mikalmorello.github.io/adstalgia/
 
 ## Open decisions
 - Home page layout.
