@@ -2,6 +2,7 @@
 
 ## Done
 - Basic site with 6 placeholder ads: home list with search and filters, ad page, contact page, rights page.
+- Database rules for `ads`, tested locally (`npm run test:rules`). Not deployed: there is no Firebase project yet.
 
 ## Open decisions
 - Home page layout.
@@ -13,7 +14,7 @@
 ## Next
 - [ ] Look at the basic version and say what to change
 - [ ] Photograph the first 10 ads
-- [ ] Firebase project, rules, rules tests, App Check, before real ads go in
+- [ ] Create the Firebase project, publish the rules, connect the site, App Check, before real ads go in
 - [ ] Public repo for the built site, then GitHub Pages
 - [ ] Analytics, with a consent notice
 - [ ] Check rights for the first ads before showing the site around

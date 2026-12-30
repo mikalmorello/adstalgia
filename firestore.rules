@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Visitors read published ads and change nothing. A list without a small limit is refused.
+    match /ads/{slug} {
+      allow get: if resource.data.published == true;
+      allow list: if resource.data.published == true && request.query.limit <= 24;
+    }
+    // Everything else stays closed.
+  }
+}

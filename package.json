@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node scripts/validate-ads.js && vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "test:rules": "npx -y firebase-tools@14 emulators:exec --only firestore --project demo-adstalgia \"node scripts/test-rules.js\""
   },
   "dependencies": {
     "react": "^18.3.1",

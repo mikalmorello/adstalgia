@@ -16,4 +16,4 @@ Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you ca
   will be published from a separate public repo.
 
 ## Commands
-`npm run dev`, `npm test`, `npm run build`, `npm run preview`
+`npm run dev`, `npm test`, `npm run build`, `npm run preview`, `npm run test:rules` (needs Java)
