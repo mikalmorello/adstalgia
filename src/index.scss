@@ -72,12 +72,17 @@ button[aria-pressed='true'] { font-weight: 700; border-bottom-width: 3px; }
   .art img { max-height: 85vh; margin-bottom: 1rem; }
   .facts h2:first-child { margin-top: 0; }
 
-  @media (min-width: 800px) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  @media (min-width: 800px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    &:has(.drawing.wide) { grid-template-columns: minmax(0, 1fr); }
+  }
 }
 
 // A redrawn ad is wide enough to read, and its lettering can be selected.
 .drawing {
   width: min(40rem, 100%, 85vh * var(--ratio));
+  // A wide ad takes the whole page, so its small print can be read.
+  &.wide { width: 100%; }
   margin-bottom: 1rem;
   > svg { display: block; width: 100%; height: auto; }
   text { cursor: text; }

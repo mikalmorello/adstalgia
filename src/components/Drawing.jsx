@@ -15,5 +15,6 @@ export default function Drawing({ src, label }) {
   }, [src])
   // The drawing's own shape sets how wide it can be while still fitting the screen's height.
   const [, width, height] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/) ?? [0, 1, 1]
-  return <div className="drawing" style={{ '--ratio': width / height }} role="group" aria-label={label} dangerouslySetInnerHTML={{ __html: svg }} />
+  const wide = width / height > 1
+  return <div className={wide ? 'drawing wide' : 'drawing'} style={{ '--ratio': width / height }} role="group" aria-label={label} dangerouslySetInnerHTML={{ __html: svg }} />
 }
