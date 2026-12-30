@@ -1,22 +1,19 @@
-// First design pass: old newsprint, black ink, comic-cover red and yellow.
+// Typographic: black on white, one typeface, hairline rules. Size and weight do the work.
 :root {
-  --paper: #f6efdc;
-  --card: #fffaec;
-  --ink: #1c1712;
-  --red: #d93a2b;
-  --yellow: #ffd23f;
-  --display: 'Bangers', Impact, sans-serif;
-  font: 500 16px/1.5 'Familjen Grotesk', system-ui, sans-serif;
+  --ink: #111;
+  --paper: #fff;
+  --soft: #666;
+  font: 400 16px/1.5 'Familjen Grotesk', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
-#root { max-width: 72rem; margin: 0 auto; padding: 0 max(3vw, 16px) 2rem; }
-a { color: inherit; }
+#root { max-width: 72rem; margin: 0 auto; padding: 0 max(3vw, 16px) 3rem; }
+a { color: inherit; text-underline-offset: 0.2em; }
 img { display: block; max-width: 100%; }
-h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1.1; }
-h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 1.5rem 0 1rem; }
-h2 { font-size: 1.5rem; margin: 2rem 0 0.5rem; }
+h1, h2 { font-weight: 700; line-height: 1.05; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -0.02em; margin: 2rem 0 1.5rem; }
+h2 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 2rem 0 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 header {
@@ -24,39 +21,31 @@ header {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 1rem;
-  padding: 1.25rem 0 1rem;
-  border-bottom: 3px solid var(--ink);
+  padding: 1.5rem 0 0.75rem;
+  border-bottom: 1px solid var(--ink);
 
-  .name { font: 400 clamp(2.75rem, 10vw, 4.5rem) / 1 var(--display); color: var(--red); text-shadow: 3px 3px 0 var(--ink); text-decoration: none; }
-  .tagline { font-style: italic; margin-right: auto; }
-  nav { display: flex; gap: 1rem; font-weight: 700; }
+  .name { font-size: clamp(3rem, 13vw, 8rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; text-decoration: none; flex-basis: 100%; }
+  .tagline { margin-right: auto; }
+  nav { display: flex; gap: 1.25rem; }
 }
 
-.notice { border: 2px dashed var(--ink); padding: 0.5rem 0.75rem; }
+.notice { border-block: 1px solid var(--ink); padding: 0.5rem 0; }
 
-input, select, textarea, button {
-  font: inherit;
-  color: var(--ink);
-  background: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  padding: 0.5rem 0.75rem;
-}
-button { cursor: pointer; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
-button:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--ink); }
-button:disabled { opacity: 0.5; cursor: default; }
-button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+input, select, textarea, button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; padding: 0.35rem 0; }
+button { cursor: pointer; }
+button:hover { border-bottom-width: 3px; }
+button:disabled { opacity: 0.4; cursor: default; }
+button[aria-pressed='true'] { font-weight: 700; border-bottom-width: 3px; }
 
 .filters {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  padding: 1.25rem 0;
-  font-weight: 700;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  padding: 1rem 0 2rem;
 
-  input, select { margin-left: 0.35rem; font-weight: 500; }
-  .surprise { margin-left: auto; background: var(--yellow); }
+  input, select { margin-left: 0.5rem; }
+  .surprise { margin-left: auto; }
 }
 
 // A wall that fits ads of every shape.
@@ -64,31 +53,23 @@ button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
   list-style: none;
   padding: 0;
   columns: 16rem;
-  column-gap: 1.25rem;
+  column-gap: 2rem;
 
-  li { break-inside: avoid; margin-bottom: 1.25rem; }
-  a {
-    display: block;
-    padding: 0.75rem;
-    background: var(--card);
-    border: 2px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
-    text-decoration: none;
-    transition: translate 0.15s, box-shadow 0.15s;
-  }
-  a:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--red); }
+  li { break-inside: avoid; margin-bottom: 2.5rem; }
+  a { display: block; text-decoration: none; border-top: 1px solid var(--ink); padding-top: 0.75rem; }
   img { width: 100%; }
-  .title { display: block; margin-top: 0.6rem; font: 400 1.25rem / 1.15 var(--display); letter-spacing: 0.02em; }
-  .meta { display: block; font-size: 0.875rem; }
+  .title { display: block; margin-top: 0.75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+  .meta { display: block; font-size: 0.875rem; color: var(--soft); }
+  a:hover .title { text-decoration: underline; }
 }
 
 .ad {
   display: grid;
-  gap: 0 2rem;
+  gap: 0 3rem;
 
   h1 { grid-column: 1 / -1; }
   .art { align-self: start; justify-self: start; }
-  .art img { max-height: 85vh; padding: 0.75rem; background: var(--card); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); margin-bottom: 1rem; }
+  .art img { max-height: 85vh; margin-bottom: 1rem; }
   .facts h2:first-child { margin-top: 0; }
 
   @media (min-width: 800px) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
@@ -101,4 +82,4 @@ button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 form { display: grid; gap: 0.75rem; max-width: 30rem; label { display: grid; gap: 0.25rem; } .check { display: flex; align-items: baseline; gap: 0.5rem; } }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; dt { font-weight: 700; } dd { margin: 0; } }
 
-footer { margin-top: 3rem; padding: 1rem 1.25rem; background: var(--yellow); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); font-weight: 700; }
+footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ink); }

@@ -20,8 +20,9 @@
 - 2026-12-29: four ads are live (drafting kits, mustache, magic shop, social security plates). The six
   placeholders are hidden in the database and remain only as the fallback.
 - 2026-12-29: first design pass (AI proposal, to react to), tagline "from the back of the comic", and a
-  "Surprise me" button. Images are flattened (`scripts/flatten.swift`) and cleaned up. Wanted next: uniform
-  illustrations of each ad.
+  "Surprise me" button. Images are flattened (`scripts/flatten.swift`) and cleaned up. The design is now
+  typographic, black on white. The mustache ad is redrawn in vector (`scripts/redraw-mustache.py`); the other
+  three still need redrawing to match.
 
 ## Open decisions
 - Home page layout.
