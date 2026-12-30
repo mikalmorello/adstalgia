@@ -15,6 +15,6 @@
 - [ ] Look at the basic version and say what to change
 - [ ] Photograph the first 10 ads
 - [ ] Create the Firebase project, publish the rules, connect the site, App Check, before real ads go in
-- [ ] Public repo for the built site, then GitHub Pages
+- [ ] Make this repo public and turn on GitHub Pages (source: GitHub Actions)
 - [ ] Analytics, with a consent notice
 - [ ] Check rights for the first ads before showing the site around

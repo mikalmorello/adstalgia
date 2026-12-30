@@ -12,8 +12,7 @@ Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you ca
 
 ## Differences from the standard
 - No Firestore yet: the site holds placeholders only. Move to Firestore before loading real ads.
-- No deploy workflow yet: this repo is private, and free GitHub Pages needs a public one. Built files
-  will be published from a separate public repo.
+- This repo is public so free GitHub Pages can publish it. Pushing to `main` deploys.
 
 ## Commands
 `npm run dev`, `npm test`, `npm run build`, `npm run preview`, `npm run test:rules` (needs Java)
