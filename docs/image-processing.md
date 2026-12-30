@@ -4,19 +4,16 @@
 Each ad looks like the original, as crisp as if it had been made as vector art, with its own words
 selectable and searchable inside the ad, and the same quality across the collection.
 
-## Methods tried on the mustache ad
-| Method | Result |
-| --- | --- |
-| AI upscale | Sharper, but redraws small letters wrongly. |
-| Retyped in web fonts, face traced | Crisp and selectable, but visibly different from the original. |
-| Whole ad traced, hidden text on top | Keeps the original shapes; loses some periods and commas at this resolution. |
-| Cleaned photo, hidden text on top | Most faithful, not vector. |
+## The method now in use (2026-12-30)
+`node scripts/reprocess.js` rebuilds every ad from the camera originals listed in `sources/ads.json`:
+square up the four corners, measure the paper colour from a blank patch and turn it white while keeping
+the inks, level sloping lines of print, then lay the ad's words invisibly on top.
 
-None has been approved. The live mustache ad is still the retyped version.
-
-## Text reading
-The reader built into macOS (`scripts/read-ad.swift`, free, nothing uploaded) got 111 of 139 words
-right on the soft mustache photo, and nearly all on a sharp example. Words need proofreading.
+- The full-size originals (6000 x 4000) made the difference. A copy shrunk for chat was far too soft.
+- AI upscaling redraws small letters wrongly, so it is no longer used.
+- Words: `sources/text/<slug>.json`. `scripts/auto-text.js` drafts them with the macOS text reader; drafts
+  say `"proofread": false`. Proofread: mustache, karate, Charles Atlas.
+- To try a better recipe later, change `scripts/process-ad.swift` and run the reprocess command.
 
 ## The X-Ray Specs reference (found online, analysis only, not for publishing)
 - A 349 × 431 pixel PNG: a picture, not a vector file.
@@ -26,10 +23,11 @@ right on the soft mustache photo, and nearly all on a sharp example. Words need 
   source and cleanup matter more here than pixel count alone.
 
 ## Next
-1. Get an ad as an original camera file or a 600 dpi scan, not an image pasted into chat.
-2. Clean it (even paper, raised contrast), then trace, and compare with the reference.
-3. If letters are still rough: build a font from the ad's own letters, averaging repeats of each one.
+1. Proofread the other seven ads' words.
+2. Faint small print (parts of Grit, Mellinger, karate) could be darkened per area, not for the whole ad.
+3. Unwarp curved pages if any ad still looks bent.
+4. Back up the camera originals: the record points to them but does not copy them.
 
 ## Notes from the search
 - Tracers (Potrace, VTracer) work best from high resolution input.
-- TeX Gyre Schola is a free Century Schoolbook clone, a closer match for the body type (not downloaded).
+- TeX Gyre Schola is a free Century Schoolbook clone, a closer match for comic-ad body type (not downloaded).

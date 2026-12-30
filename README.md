@@ -14,3 +14,7 @@ Old comic book ads, searchable. Working name. Early version with placeholder ads
 4. `node scripts/push-ads.js private/ads.json`
 
 The first time, or when Google says the sign-in expired: `gcloud auth application-default login`.
+
+## Ads from camera photos
+`sources/ads.json` lists each ad's original photo, corners and paper patch. `node scripts/reprocess.js [slug]` (macOS)
+rebuilds the images from those originals; see `docs/image-processing.md`.
