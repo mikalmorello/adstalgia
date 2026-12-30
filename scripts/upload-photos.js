@@ -38,7 +38,7 @@ try {
     }
     const form = new FormData()
     form.set('upload_preset', settings.uploadPreset)
-    form.set('public_id', name)
+    form.set('public_id', `adstalgia/${name}`)
     form.set('file', new Blob([readFileSync(jpeg)], { type: 'image/jpeg' }), `${name}.jpg`)
     const response = await fetch(`https://api.cloudinary.com/v1_1/${settings.cloudName}/image/upload`, { method: 'POST', body: form })
     const result = await response.json()
