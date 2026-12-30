@@ -45,7 +45,7 @@ export default function Home() {
           {ads.map((ad) => (
             <li key={ad.slug}>
               <Link to={`/ads/${ad.slug}`}>
-                <Picture src={ad.art ?? ad.scan} label={ad.title} />
+                <Picture src={ad.thumb ?? ad.art ?? ad.scan} label={ad.title} />
                 <span className="title">{ad.title}</span>
                 <span className="meta">{ad.productType}, {ad.year}</span>
               </Link>

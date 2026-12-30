@@ -32,16 +32,23 @@ let paper = (0..<3).map { c -> Double in
     return Double(values[values.count / 2])
 }
 
+// The squared-up photo, otherwise untouched, for "Original scan".
+var raw = flat.rgba
+let untouched = raw.withUnsafeMutableBytes {
+    CGContext(data: $0.baseAddress, width: flat.w, height: flat.h, bitsPerComponent: 8, bytesPerRow: flat.w * 4, space: srgb, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!.makeImage()!
+}
+try NSBitmapImageRep(cgImage: untouched).representation(using: .jpeg, properties: [.compressionFactor: 0.8])!.write(to: URL(fileURLWithPath: args[2].replacingOccurrences(of: ".jpg", with: "-original.jpg")))
+
 // Paper becomes white and solid ink stays solid; everything between is measured against the paper.
 let w = flat.w, h = flat.h
 var pixels = [Double](repeating: 0, count: w * h * 3)
 var light = [Double](repeating: 0, count: w * h)
-let black = 0.22, white = 0.88
+let black = 0.22, white = 0.93
 for i in 0..<(w * h) {
     var c = (0..<3).map { Double(flat.rgba[i * 4 + $0]) / paper[$0] }
     let l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
     c = c.map { gray ? l : l + ($0 - l) * 1.2 }
-    for k in 0..<3 { pixels[i * 3 + k] = pow(min(max((c[k] - black) / (white - black), 0), 1), 1.35) * 255 }
+    for k in 0..<3 { pixels[i * 3 + k] = pow(min(max((c[k] - black) / (white - black), 0), 1), 1.5) * 255 }
     light[i] = 0.3 * pixels[i * 3] + 0.59 * pixels[i * 3 + 1] + 0.11 * pixels[i * 3 + 2]
 }
 
