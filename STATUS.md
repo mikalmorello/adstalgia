@@ -2,7 +2,11 @@
 
 ## Done
 - Basic site with 6 placeholder ads: home list with search and filters, ad page, contact page, rights page.
-- Database rules for `ads`, tested locally (`npm run test:rules`). Not deployed: there is no Firebase project yet.
+- Database rules for `ads`, tested locally (`npm run test:rules`).
+- 2026-12-29: Firebase project `adstalgia` created (Analytics off, free Spark plan, no card). Firestore in
+  production mode, location `nam5` (US). `firestore.rules` published from the console and checked signed out:
+  a published list of 24 is allowed (empty so far); 25, no limit, unfiltered, writes and other collections are refused.
+  Not checked live: reading a single ad (there is no data yet).
 
 ## Open decisions
 - Home page layout.
@@ -14,7 +18,7 @@
 ## Next
 - [ ] Look at the basic version and say what to change
 - [ ] Photograph the first 10 ads
-- [ ] Create the Firebase project, publish the rules, connect the site, App Check, before real ads go in
+- [ ] Connect the site to Firestore, then App Check, before real ads go in
 - [ ] Make this repo public and turn on GitHub Pages (source: GitHub Actions)
 - [ ] Analytics, with a consent notice
 - [ ] Check rights for the first ads before showing the site around
