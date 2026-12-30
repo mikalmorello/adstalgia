@@ -21,7 +21,7 @@ function AdView({ ad }) {
     <article>
       <h1>{ad.title}</h1>
       <Picture src={original ? ad.scan : ad.art ?? ad.scan} label={original ? `${ad.title}, original scan` : ad.title} />
-      <button aria-pressed={original} onClick={() => setOriginal(!original)}>Original scan</button>
+      {ad.art && <button aria-pressed={original} onClick={() => setOriginal(!original)}>Original scan</button>}
       <h2>The words in the ad</h2>
       <p className="copy">{ad.text}</p>
       <h2>Details</h2>
@@ -33,7 +33,7 @@ function AdView({ ad }) {
       <h2>Where it ran</h2>
       <ul>
         {ad.appearances?.map((a) => (
-          <li key={`${a.comic}-${a.issue}`}>{a.comic} #{a.issue}, {a.date}, page {a.page}</li>
+          <li key={`${a.comic}-${a.issue}`}>{a.comic} #{a.issue}, {a.date}{a.page !== '?' && `, page ${a.page}`}</li>
         ))}
       </ul>
       {ad.whatArrived && (<><h2>What you actually got</h2><p>{ad.whatArrived.text}</p></>)}

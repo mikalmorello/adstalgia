@@ -17,6 +17,8 @@
 - 2026-12-29: first 10 ads (one comic page) typed up and in the database, hidden. From Chamber of Chills #9,
   March 1974. Four picks have images on Cloudinary (folder `adstalgia`). Still needed: page number, a rights
   check, and a look at the ad types.
+- 2026-12-29: four ads are live (drafting kits, mustache, magic shop, social security plates). The six
+  placeholders are hidden in the database and remain only as the fallback.
 
 ## Open decisions
 - Home page layout.

@@ -13,7 +13,6 @@ function Shell() {
         <Link to="/" className="name">Adstalgia</Link>
         <nav><Link to="/contact">Contact</Link> <Link to="/rights">Rights</Link></nav>
       </header>
-      <p className="notice">Early version. Every ad shown is a placeholder.</p>
       <main><Outlet /></main>
       <footer>
         Have an ad that’s not listed? <Link to="/contact">Send it in</Link>.
