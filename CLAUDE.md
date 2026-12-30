@@ -11,7 +11,7 @@ Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you ca
 - End each discussion with the next step and one question.
 
 ## Differences from the standard
-- No Firestore yet: the site holds placeholders only. Move to Firestore before loading real ads.
+- Ads are read from Firestore; `src/data/ads.json` is the fallback and holds placeholders only, never real ads.
 - This repo is public so free GitHub Pages can publish it. Pushing to `main` deploys.
 
 ## Commands

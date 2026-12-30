@@ -10,6 +10,8 @@
 
 - 2026-12-29: repo made public, GitHub Pages on (source: GitHub Actions). Pushing to `main` deploys.
   Live with placeholder ads: https://mikalmorello.github.io/adstalgia/
+- 2026-12-29: the site reads ads from Firestore, with the placeholders as fallback. The 6 placeholders are
+  in the database (`node scripts/push-ads.js`). Search and filters cover only the ads loaded so far.
 
 ## Open decisions
 - Home page layout.
@@ -21,6 +23,6 @@
 ## Next
 - [ ] Look at the basic version and say what to change
 - [ ] Photograph the first 10 ads
-- [ ] Connect the site to Firestore, then App Check, before real ads go in
+- [ ] App Check, before real ads go in
 - [ ] Analytics, with a consent notice
 - [ ] Check rights for the first ads before showing the site around

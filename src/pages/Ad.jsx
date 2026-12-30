@@ -1,11 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getAd } from '../lib/ads.js'
+import { useAds, ensureAd, getAd, isMissing } from '../lib/ads.js'
 import Picture from '../components/Picture.jsx'
 
 export default function Ad() {
   const { slug } = useParams()
-  return <AdView key={slug} ad={getAd(slug)} />
+  useAds()
+  useEffect(() => {
+    ensureAd(slug)
+  }, [slug])
+  const ad = getAd(slug)
+  if (!ad && !isMissing(slug)) return <p>Loading…</p>
+  return <AdView key={slug} ad={ad} />
 }
 
 function AdView({ ad }) {
@@ -26,7 +32,7 @@ function AdView({ ad }) {
       </dl>
       <h2>Where it ran</h2>
       <ul>
-        {ad.appearances.map((a) => (
+        {ad.appearances?.map((a) => (
           <li key={`${a.comic}-${a.issue}`}>{a.comic} #{a.issue}, {a.date}, page {a.page}</li>
         ))}
       </ul>
