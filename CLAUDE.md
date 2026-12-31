@@ -17,3 +17,9 @@ Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you ca
 
 ## Commands
 `npm run dev`, `npm test`, `npm run build`, `npm run preview`, `npm run test:rules` (needs Java)
+
+## Shared standards and checklist
+Before working here, read the private `standards` repo: `STANDARDS.md` (rules and the owner's preferences),
+`PROJECTS.md` and `CHECKLIST.md`. If you cannot reach it, say so instead of guessing.
+This project's own requirements are in `openspec/`. If the project departs from either, write it down here with
+the reason and tell the owner.
