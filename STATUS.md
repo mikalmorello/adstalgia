@@ -28,7 +28,9 @@
   selectable on top (owner's pick). Originals are in the owner's Photos folder (6000 x 4000).
 - 2026-12-30: ten ads rebuilt from the camera originals (paper white, ink colours kept, selectable words).
   `sources/ads.json` records each original photo and its corners; `node scripts/reprocess.js` rebuilds them.
-  Words are proofread for the mustache, karate and Charles Atlas ads; the other seven are a machine draft.
+  Words are proofread for the mustache, karate and Charles Atlas ads.
+- 2026-12-30: words for the other seven ads proofread against the images (AI), and the Moto-X picture height
+  fixed, and published (pictures and database search text).
   Before showing the site around: check rights (the notes say Charles Atlas has sued before).
 
 ## Open decisions
