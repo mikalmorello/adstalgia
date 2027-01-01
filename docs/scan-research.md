@@ -53,7 +53,28 @@ and be careful letting it draw.
 - An Adobe connector is available for Claude. What it can do with these scans is not tested.
 - Photoshop dot removal and upscaling were not researched.
 
+## What others have done (added 2027-01-01)
+Owner's limit: nothing paid through Adobe. Search summaries only; none compares methods rigorously on comics.
+- **Digital Comic Museum scanners** use the scanner's descreen setting against moire, and report that auto-levels
+  is unreliable on yellowed pages. [Scanning tutorial](https://digitalcomicmuseum.com/forum/index.php?topic=1826.0)
+- **Whitening:** set the white point by hand from a blank area, such as the gutter, and do not over-process.
+  [CBZ cleanup](https://www.instructables.com/Cleaning-up-scans-for-a-CBZ-file-using-Photoshop/)
+- **A vintage ad, cleaned and traced:** Wondermark cleaned a scanned magazine ad in Photoshop, then traced it in
+  one color. The slightly irregular lettering kept the old look. [Case study](https://wondermark.com/emergency-beard/)
+- **Redraws:** one vintage print guide prefers redrawing over auto-trace, which turns damage into specks, with
+  one flat color per ink. [Guide](https://vectornprint.com/blog/recreate-vintage-t-shirt-design-from-old-shirt)
+- **Free dot removal:** the G'MIC Descreen filter in GIMP (rating from a promotional blog).
+  [Article](https://moireremoval.com/blog/gimp-moire-removal) Descreening blurs, so protect text first.
+
+## Proposed process
+1. Scan at 600 ppi, with and without the scanner's descreen setting.
+2. Straighten, then set white from a blank patch.
+3. Remove dots from tinted areas only.
+4. Keep that as the clean image; lay proofread text over it.
+5. Where worth it, make a vector: trace the clean image, then fix lettering by hand.
+
 ## Suggested test
-One ad (mustache, which has proofread words): flatbed 600 ppi, 1200 ppi and a close camera shot. Run each through
-the current recipe, then a traced and a hand-redrawn version. Compare side by side at phone and desktop size.
+One ad (mustache), one scan, compared side by side at phone and desktop size:
+A. today's recipe. B. descreen in GIMP or Photoshop, then levels. C. B plus Illustrator Image Trace.
+D. a hand redraw. Judge: sharpness, true to the original, lettering, and time per ad.
 Needs the comic and a scanner or camera.
