@@ -44,10 +44,4 @@
 - Rights page wording is a draft.
 
 ## Next
-- [ ] Look at the basic version and say what to change
-- [ ] Review the first 10 ads, then show them
-- [ ] Analytics, with a consent notice
-- [ ] Check rights for the first ads before showing the site around
-
-## Phase two
-- [ ] Limit AI and bot collection (no CAPTCHA)
+Open work is tracked in `TASKS.md`.

@@ -21,6 +21,9 @@ Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you ca
 Each ad should have an original to work from, so modified versions can be rebuilt or rolled back as they improve.
 An original can be replaced by a better one, such as a higher fidelity scan (owner, 2027-01-01).
 
+## Tasks
+Keep `TASKS.md` current: prioritized by phase, ticked when done.
+
 ## Commands
 `npm run dev`, `npm test`, `npm run build`, `npm run preview`, `npm run test:rules` (needs Java)
 
