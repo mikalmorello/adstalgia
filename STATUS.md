@@ -35,6 +35,8 @@
 - 2026-12-31: the home page shows small AVIF pictures (`scripts/thumbs.js`, run by `reprocess.js`) and loads
   them as they come near the screen. Browsers without AVIF still get the older `-thumb.jpg`. The full ad and
   the original scan on each ad's page are unchanged.
+- 2026-12-31: readers can send in an ad with a photo (`/submit`). Nothing they send shows on the site. Review with
+  `node scripts/submissions.js`. Design and limits: `openspec/changes/reader-submissions/`.
 
 ## Open decisions
 - Home page layout.

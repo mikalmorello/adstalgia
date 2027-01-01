@@ -21,7 +21,7 @@ function githubPagesFiles() {
       const ads = JSON.parse(readFileSync('src/data/ads.json', 'utf8'))
       // Ads that live in the database get a page too, so their direct links are not answered "not found".
       const slugs = new Set([...ads.map((a) => a.slug), ...Object.keys(JSON.parse(readFileSync('sources/ads.json', 'utf8')))])
-      for (const page of ['contact', 'rights', ...[...slugs].map((slug) => `ads/${slug}`)]) {
+      for (const page of ['contact', 'submit', 'rights', ...[...slugs].map((slug) => `ads/${slug}`)]) {
         mkdirSync(join(outDir, page), { recursive: true })
         copyFileSync(index, join(outDir, page, 'index.html'))
       }

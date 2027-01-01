@@ -1,0 +1,4 @@
+- [x] Submission page, database rules and rule tests
+- [x] Review script
+- [ ] Publish `firestore.rules`, before the page goes live
+- [ ] Tell the owner when something arrives (today: run the script)

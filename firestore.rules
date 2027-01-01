@@ -7,6 +7,39 @@ service cloud.firestore {
       allow get: if resource.data.published == true;
       allow list: if resource.data.published == true && request.query.limit <= 24;
     }
+    // Visitors can send an ad in and never read one back. The owner reviews them with scripts/submissions.js.
+    // Each one must raise the waiting count by exactly one, in the same write, so the pile can't outgrow the
+    // free plan: at most 200 waiting, each under 0.9 MB.
+    match /submissions/{id} {
+      allow create: if id.matches('^[a-f0-9]{32}$')
+        && validSubmission(request.resource.data)
+        && counterAfter().last == id;
+    }
+    match /counters/submissions {
+      allow create: if validCount(0);
+      allow update: if validCount(resource.data.waiting);
+    }
+    function counterAfter() {
+      return getAfter(/databases/$(database)/documents/counters/submissions).data;
+    }
+    function validCount(before) {
+      let next = request.resource.data;
+      return next.keys().hasOnly(['waiting', 'last'])
+        && next.last is string && next.last.matches('^[a-f0-9]{32}$')
+        && next.waiting == before + 1 && next.waiting <= 200
+        && !exists(/databases/$(database)/documents/submissions/$(next.last))
+        && existsAfter(/databases/$(database)/documents/submissions/$(next.last));
+    }
+    function validSubmission(d) {
+      return d.keys().hasOnly(['photo', 'about', 'comic', 'credit', 'ownPhoto', 'sent'])
+        && d.keys().hasAll(['photo', 'about', 'comic', 'credit', 'ownPhoto', 'sent'])
+        && d.photo is bytes && d.photo.size() > 0 && d.photo.size() <= 900000
+        && d.about is string && d.about.size() > 0 && d.about.size() <= 200
+        && d.comic is string && d.comic.size() <= 200
+        && d.credit is string && d.credit.size() <= 200
+        && d.ownPhoto == true
+        && d.sent == request.time;
+    }
     // Everything else stays closed.
   }
 }

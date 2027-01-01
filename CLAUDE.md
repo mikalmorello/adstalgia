@@ -13,6 +13,8 @@ Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you ca
 ## Differences from the standard
 - Ads are read from Firestore; `src/data/ads.json` is the fallback and holds placeholders only, never real ads.
 - No App Check and no CAPTCHA (owner's decision, 2026-12-29).
+- Visitors can write one thing: a submission (`/submit`), which nobody can read back. Its rules cap the size and
+  the number waiting, since there is no CAPTCHA. Why: `openspec/changes/reader-submissions/`.
 - This repo is public so free GitHub Pages can publish it. Pushing to `main` deploys.
 
 ## Commands

@@ -6,8 +6,8 @@ import { decadeOf } from './filter.js'
 import { adFrom } from './firestore.js'
 
 // Public by design: visitors may only read published ads (see firestore.rules).
-const DOCUMENTS = 'projects/adstalgia/databases/(default)/documents'
-const DATABASE = `https://firestore.googleapis.com/v1/${DOCUMENTS}`
+export const DOCUMENTS = 'projects/adstalgia/databases/(default)/documents'
+export const DATABASE = `https://firestore.googleapis.com/v1/${DOCUMENTS}`
 // How many ads are asked for at a time. The rules refuse more than this.
 export const PAGE = 24
 // Longest a visitor waits on the database before getting the built-in ads.
