@@ -11,3 +11,4 @@
 | `firebase-admin` | Writes ads to the database from this computer | In use | Free |
 | Cloudinary | Images | In use, `scripts/upload-photos.js`, folder `adstalgia` | Free plan |
 | Google Analytics | Page views and time spent | Proposed | Free |
+| Formspree | Contact form messages, through the shared `public/contact-form.js` | In use | Free plan, 50 messages a month across all sites |

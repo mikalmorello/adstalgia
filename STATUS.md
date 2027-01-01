@@ -39,7 +39,6 @@
 ## Open decisions
 - Home page layout.
 - Filters: product type and decade are a proposal.
-- Which contact form service. The form cannot send yet.
 - Rights page wording is a draft.
 
 ## Next
