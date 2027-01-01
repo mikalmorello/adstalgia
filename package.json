@@ -19,6 +19,7 @@
     "@vitejs/plugin-react": "^5.2.0",
     "firebase-admin": "^14.7.0",
     "sass": "^1.109.0",
+    "sharp": "^0.35.6",
     "vite": "^7.3.8"
   }
 }

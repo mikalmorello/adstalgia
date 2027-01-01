@@ -32,6 +32,9 @@
 - 2026-12-30: words for the other seven ads proofread against the images (AI), and the Moto-X picture height
   fixed, and published (pictures and database search text).
   Before showing the site around: check rights (the notes say Charles Atlas has sued before).
+- 2026-12-31: the home page shows small AVIF pictures (`scripts/thumbs.js`, run by `reprocess.js`) and loads
+  them as they come near the screen. Browsers without AVIF still get the older `-thumb.jpg`. The full ad and
+  the original scan on each ad's page are unchanged.
 
 ## Open decisions
 - Home page layout.
