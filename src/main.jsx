@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider, Link, Outlet, ScrollRestoration } 
 import Home from './pages/Home.jsx'
 import Ad from './pages/Ad.jsx'
 import Contact from './pages/Contact.jsx'
+import Submit from './pages/Submit.jsx'
 import Rights from './pages/Rights.jsx'
 import './index.scss'
 
@@ -27,6 +28,7 @@ const router = createBrowserRouter(
       { path: '/', element: <Home /> },
       { path: '/ads/:slug', element: <Ad /> },
       { path: '/contact', element: <Contact /> },
+      { path: '/submit', element: <Submit /> },
       { path: '/rights', element: <Rights /> },
       { path: '*', element: <p>That page isn’t here. <Link to="/">See the ads</Link>.</p> },
     ],

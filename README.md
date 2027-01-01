@@ -15,6 +15,12 @@ Old comic book ads, searchable. Working name. Early version with placeholder ads
 
 The first time, or when Google says the sign-in expired: `gcloud auth application-default login`.
 
+## Ads readers send in
+
+`node scripts/submissions.js` saves the waiting ones to `private/submissions/`, a photo and a text file each.
+`node scripts/submissions.js --done <id>` removes one from the waiting pile once you have dealt with it.
+To show one on the site, follow "Adding real ads" with its photo.
+
 ## Ads from camera photos
 `sources/ads.json` lists each ad's original photo, corners and paper patch. `node scripts/reprocess.js [slug]` (macOS)
 rebuilds the images from those originals; see `docs/image-processing.md`.

@@ -6,7 +6,7 @@
 | GitHub Actions | Build check on pull requests | In use | Free within the private-repo allowance |
 | Node.js 22 (`.nvmrc`) | Build and scripts | In use | Free |
 | OpenSpec | Specs and planned changes | In use | Free |
-| Firebase (Firestore) | Ad data | In use; `scripts/push-ads.js` writes to it | Free Spark plan |
+| Firebase (Firestore) | Ad data | In use; `scripts/push-ads.js` writes to it; also holds ads readers send in, until reviewed | Free Spark plan |
 | `sharp` | Makes the home page's small pictures | In use | Free |
 | `firebase-admin` | Writes ads to the database from this computer | In use | Free |
 | Cloudinary | Images | In use, `scripts/upload-photos.js`, folder `adstalgia` | Free plan |
