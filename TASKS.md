@@ -7,7 +7,7 @@ Who: **You**, **Claude**, **Together**. `#n` is the number in Repo manager.
 ## Phase 1: a working catalog worth showing
 - [ ] Review the site and say what to change (You, #18)
 - [ ] Back up the camera originals (Together, #53)
-- [ ] Test scan settings on one ad (Together, #52, `docs/scan-research.md`)
+- [ ] Test scan settings on one ad (Together, #52, `docs/scan-research.md`; include AI and Adobe tools)
 - [ ] Improve how the modified scans look (Together, #51)
 - [ ] Review the first 10 ads (You)
 - [ ] Check rights before showing the site around (Together)

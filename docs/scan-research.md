@@ -41,6 +41,18 @@ Build in layers, each rebuildable from the untouched original:
 - Generative upscalers can change or invent text ([study](https://arxiv.org/html/2507.14367v2)). This matches what
   we saw. Keep them out of anything presented as the original.
 
+## AI and Adobe tools (added 2027-01-01)
+The useful split: let AI judge and check (pick settings per ad, draft a trace, proofread text against the scan),
+and be careful letting it draw.
+- Illustrator's generative "Concept to Vector" reinterprets the image, so it may change the art.
+  [Adobe](https://helpx.adobe.com/illustrator/desktop/use-generative-ai/generate-vector-artwork-from-images.html)
+- Illustrator's Image Trace follows the pixels and reportedly can be scripted (not verified).
+  [Adobe](https://helpx.adobe.com/illustrator/desktop/manage-objects/traces-mockups-symbols/image-trace-best-practices-and-limitations.html)
+- Vectorizer.AI is a machine-learning tracer, paid (about $9 to $10 a month, per third-party reviews), with a
+  3 megapixel input limit. [Review](https://sitecurio.com/tools/vectorizerai/)
+- An Adobe connector is available for Claude. What it can do with these scans is not tested.
+- Photoshop dot removal and upscaling were not researched.
+
 ## Suggested test
 One ad (mustache, which has proofread words): flatbed 600 ppi, 1200 ppi and a close camera shot. Run each through
 the current recipe, then a traced and a hand-redrawn version. Compare side by side at phone and desktop size.
