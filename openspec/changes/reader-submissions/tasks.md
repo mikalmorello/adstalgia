@@ -1,4 +1,4 @@
 - [x] Submission page, database rules and rule tests
 - [x] Review script
-- [ ] Publish `firestore.rules`, before the page goes live
-- [ ] Tell the owner when something arrives (today: run the script)
+- [x] Publish `firestore.rules` (2026-12-31; the ruleset before it was `51fd4c59-78ef-4e04-8cf7-3a924ba03153`)
+- [ ] Tell the owner when something arrives (today: run the script): https://github.com/mikalmorello/adstalgia/issues/7
