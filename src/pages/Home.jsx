@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAds, listAds, loadMore, hasMore, isFallback, productTypes, decades } from '../lib/ads.js'
 import { filterAds } from '../lib/filter.js'
-import Picture from '../components/Picture.jsx'
+import Thumb from '../components/Thumb.jsx'
 
 export default function Home() {
   const [params, setParams] = useSearchParams()
@@ -45,7 +45,7 @@ export default function Home() {
           {ads.map((ad) => (
             <li key={ad.slug}>
               <Link to={`/ads/${ad.slug}`}>
-                <Picture src={ad.thumb ?? ad.art ?? ad.scan} label={ad.title} />
+                <Thumb ad={ad} />
                 <span className="title">{ad.title}</span>
                 <span className="meta">{ad.productType}, {ad.year}</span>
               </Link>
