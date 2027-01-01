@@ -14,7 +14,6 @@ Line format: `- [ ] **Who**: task (#n, notes)`. Who is **You**, **Claude** or **
 - [ ] **You**: Design the home page, ad page and one ad treatment (#20)
 - [ ] **You**: Scan the first 10 ads at 600 dpi or higher (#19)
 - [ ] **Claude**: Security, accessibility and performance checks, in this site's tune-up week (`openspec/changes/site-reviews/`)
-- [ ] **Claude**: Match the deployment setup to the other projects (#76, issue #4)
 - [ ] **Claude**: Tell the owner when a reader sends in an ad (#77, issue #7)
 
 ## Phase 2
@@ -28,13 +27,12 @@ are left to the tune-up week).
 
 | Difference | Suggestion |
 |---|---|
-| Build check does not run on `claude/**` branches | Update (issue #4) |
-| `deploy.yml` differs from the template in a few settings | Update, or keep with a reason (issue #4) |
 | No Illustrator design files | Discuss: comes with the design task (#20) |
 
 In line: README, CLAUDE.md, STATUS.md, TASKS.md, OpenSpec, `ai-start` tag, Node 22, no email address in site code.
 
 ## Done
+- [x] Deploy and build check match the shared setup (2027-01-01, issue #4)
 - [x] Basic site, database, publishing and reader submissions (December 2026)
 - [x] First 10 ads rebuilt from camera originals (2026-12-30)
 - [x] Analytics and contact form (2026-12-31)
