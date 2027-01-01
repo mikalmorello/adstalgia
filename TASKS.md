@@ -22,6 +22,18 @@ Who: **You**, **Claude**, **Together**. `#n` is the number in Repo manager.
 - [ ] Limit AI and bot collection (Claude)
 - [ ] Pictures of what people actually received (Together)
 
+## Standards check
+Last checked: 2027-01-01 against `CHECKLIST.md` in standards (files and workflows only; secrets and live behavior
+are left to the tune-up week).
+
+| Difference | Suggestion |
+|---|---|
+| Build check does not run on `claude/**` branches | Update (issue #4) |
+| `deploy.yml` differs from the template in a few settings | Update, or keep with a reason (issue #4) |
+| No Illustrator design files | Discuss: comes with the design task (#20) |
+
+In line: README, CLAUDE.md, STATUS.md, TASKS.md, OpenSpec, `ai-start` tag, Node 22, no email address in site code.
+
 ## Done
 - [x] Basic site, database, publishing and reader submissions (December 2026)
 - [x] First 10 ads rebuilt from camera originals (2026-12-30)
