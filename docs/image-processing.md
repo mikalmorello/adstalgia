@@ -4,6 +4,10 @@
 Each ad looks like the original, as crisp as if it had been made as vector art, with its own words
 selectable and searchable inside the ad, and the same quality across the collection.
 
+## Owner's rule (2027-01-01)
+Keep the originals. The look of the modified versions will keep improving, and it must always be possible to
+start again from the base image. The owner is not yet happy with how the modified versions look.
+
 ## The method now in use (2026-12-30)
 `node scripts/reprocess.js` rebuilds every ad from the camera originals listed in `sources/ads.json`:
 square up the four corners, measure the paper colour from a blank patch and turn it white while keeping
