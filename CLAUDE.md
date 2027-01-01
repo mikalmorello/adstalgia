@@ -18,9 +18,8 @@ Baseline: the `standards` repo, STANDARDS.md. Read it before planning. If you ca
 - This repo is public so free GitHub Pages can publish it. Pushing to `main` deploys.
 
 ## Originals
-Always keep the original scans and camera photos, unchanged. Modified versions are improved step by step, so
-every one must be rebuildable from its original, and it must be possible to go back (owner, 2027-01-01).
-Never overwrite or delete an original.
+Each ad should have an original to work from, so modified versions can be rebuilt or rolled back as they improve.
+An original can be replaced by a better one, such as a higher fidelity scan (owner, 2027-01-01).
 
 ## Commands
 `npm run dev`, `npm test`, `npm run build`, `npm run preview`, `npm run test:rules` (needs Java)
