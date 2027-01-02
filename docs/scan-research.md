@@ -110,6 +110,10 @@ rebuild pages by hand. The practical route is a pipeline of our own, extending `
 - Capture stays manual; flat, even, high-resolution photos are what the rest depends on.
 - Rebuilding letters by AI risks changing the ad. Flag these; do not auto-accept them.
 
-### Test
-Run steps 1 to 3 and an Illustrator batch trace on the ten originals already photographed, and compare side by side.
-Needs the originals on the owner's computer.
+### Test (owner, 2027-01-02)
+One or two ads. The owner is not happy with today's quality, so compare different approaches, with today's result
+only as the baseline:
+- A better capture (flatbed, 600 ppi or higher) against today's camera photo.
+- Dot removal and restoration by model, starting from the untouched original, not from `reprocess.js` output.
+- A traced vector version, and one with the lettering reset in real type.
+
