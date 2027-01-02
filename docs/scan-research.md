@@ -78,3 +78,38 @@ One ad (mustache), one scan, compared side by side at phone and desktop size:
 A. today's recipe. B. descreen in GIMP or Photoshop, then levels. C. B plus Illustrator Image Trace.
 D. a hand redraw. Judge: sharpness, true to the original, lettering, and time per ad.
 Needs the comic and a scanner or camera.
+
+## Automated options (2027-01-02)
+Owner: hand work will not scale to hundreds of ads. The process has to run in batches, with the owner checking only
+what is flagged. From search summaries; nothing here is tested.
+
+**Finding:** no ready-made tool or Adobe extension was found that restores comic ads end to end. Big reprint lines
+rebuild pages by hand. The practical route is a pipeline of our own, extending `scripts/reprocess.js`.
+
+### Proposed pipeline (per ad, unattended)
+1. Crop, straighten, whiten paper: already in `reprocess.js`.
+2. Remove printed dots: try [deep-descreen](https://github.com/curegit/deep-descreen) (free, experimental).
+3. Restore: try DocRes, as used by [clean-scan](https://github.com/baamaboi/clean-scan) (built for text books).
+4. Draft the words: `auto-text.js`; Claude compares them with the image and flags doubts.
+5. Check: Claude compares result with original and flags changed or broken areas for the owner.
+
+### Candidates to borrow from
+- [Comic-Scroll](https://github.com/gregorymllr1/Comic-Scroll): comic scan cleanup, does not redraw lettering.
+- [barks-comic-building](https://github.com/glk1001/barks-comic-building): staged batch restore and upscale of comics.
+- [ScanTailor Advanced](https://github.com/4lex4/scantailor-advanced): batch deskew and cleanup.
+
+### Adobe
+- Photoshop Actions with File > Automate > Batch run a recipe over a folder; no credits.
+- [BatchTrace](https://github.com/creold/illustrator-scripts/blob/master/md/Item.md), a free Illustrator script, traces
+  a folder. Custom preset color settings may not apply.
+- Generative Upscale uses credits and can redraw letters: leave it out.
+- The [Adobe connector for Claude](https://blog.adobe.com/en/publish/2026/04/28/adobe-for-creativity-connector) is
+  free to start; reviewers describe mostly Express-level editing. No vectorizing confirmed.
+
+### Limits
+- Capture stays manual; flat, even, high-resolution photos are what the rest depends on.
+- Rebuilding letters by AI risks changing the ad. Flag these; do not auto-accept them.
+
+### Test
+Run steps 1 to 3 and an Illustrator batch trace on the ten originals already photographed, and compare side by side.
+Needs the originals on the owner's computer.
